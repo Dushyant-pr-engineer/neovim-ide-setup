@@ -181,6 +181,71 @@ Folds start fully open (`foldlevel`/`foldlevelstart = 99`) — these are for whe
 
 `<leader>b1`–`b9` follow the **visible tab numbers** (bufferline `numbers = "ordinal"`). They're separate from Harpoon's `<leader>1`–`4` below — that's a curated 4-file list whose numbers don't track the tab bar.
 
+### File management (Neo-tree + netrw)
+
+Neo-tree is the main explorer. Open it, move the cursor onto a file or folder, then use the single-key actions below.
+
+| Key         | Action                                                              |
+| ----------- | ------------------------------------------------------------------- |
+| `<leader>e` | Toggle Neo-tree sidebar (custom)                                    |
+| `<leader>o` | Show / focus Neo-tree without toggling it closed (custom)           |
+| `?`         | Show all Neo-tree keymaps (in the tree)                             |
+| `R`         | Refresh the tree — use after changes made outside nvim (in the tree) |
+| `q`         | Close the Neo-tree window (in the tree)                             |
+
+#### Create a file or folder
+
+| Key               | Action                                                                                              |
+| ----------------- | --------------------------------------------------------------------------------------------------- |
+| `a`               | New file — prompts for a name, created in the folder under the cursor (or the cursor file's folder) |
+| `a` + `dir/name`  | Type a path with `/` to create missing parent folders and the file in one go                        |
+| `a` + `name/`     | A trailing `/` creates a folder instead of a file                                                   |
+| `A`               | New directory (always a folder)                                                                     |
+| `:e path/to/file` | Command-line alternative — opens a new buffer; the file exists on disk once you `:w`                |
+
+#### Rename a file
+
+| Key                | Action                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| `r`                | Rename the file/folder under the cursor (type the new name, `Enter` to confirm)       |
+| `:saveas new-name` | Command-line alternative — saves the current buffer under a new name (old file stays) |
+
+#### Move a file
+
+| Key | Action                                                                                                |
+| --- | ----------------------------------------------------------------------------------------------------- |
+| `m` | Move — prompts for the new full path (edit the path, `Enter` to confirm)                              |
+| `x` | Cut the file to the clipboard, then move to the target folder and press `p` to paste (moves it there) |
+
+#### Copy a file
+
+| Key | Action                                                                   |
+| --- | ------------------------------------------------------------------------ |
+| `c` | Copy — prompts for the new full path                                     |
+| `y` | Copy to clipboard, then move to the target folder and press `p` to paste |
+
+#### Delete a file
+
+| Key                      | Action                                                                                                    |
+| ------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `d`                      | Delete the file/folder under the cursor — asks for confirmation; **permanent, no trash**                  |
+| `:!rm %` / `:!rm -r dir` | Command-line alternative — `%` is the current file; the buffer stays open until you `:bd`                 |
+
+> Neo-tree updates open buffers when you rename or move a file from the tree, so you don't end up editing a path that no longer exists. Changes made with shell commands (`mv`, `rm`) outside nvim need `R` to show up.
+
+#### Netrw fallback (`<leader>pv`)
+
+`<leader>pv` opens the built-in netrw explorer instead of Neo-tree — handy when the sidebar is closed.
+
+| Key     | Action                                                      |
+| ------- | ----------------------------------------------------------- |
+| `%`     | New file (prompts for a name)                               |
+| `d`     | New directory                                               |
+| `R`     | Rename / move the file under the cursor (type the new path) |
+| `D`     | Delete the file under the cursor (asks for confirmation)    |
+| `-`     | Go up one directory                                         |
+| `Enter` | Open file / enter directory                                 |
+
 ### LSP (on attach — `gopls`, `pyright`, `intelephense`, `ts_ls`, `ruff`, `terraformls`, etc.)
 
 | Key           | Action                             |
